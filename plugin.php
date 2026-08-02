@@ -1,14 +1,16 @@
 <?php
 /**
  * Plugin Name: Casa Luna Core Functionality
- * Plugin URI: https://github.com/Herm71/casaluna-core-functionality.git
- * GitHub Plugin URI: https://github.com/Herm71/casaluna-core-functionality
+ * Plugin URI: https://github.com/Herm71/casaluna-core-functionality
  * Description: Contains custom functionality. Theme independent.
  * Version: 1.4.0
+ * Requires at least: 6.0
+ * Requires PHP: 7.4
  * Author: Jason Chafin
  * Author URI: https://github.com/Herm71
  * License: GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
+ * Update URI: https://github.com/Herm71/casaluna-core-functionality
  *
  * This program is free software; you can redistribute it and/or modify it under the terms of the GNU
  * General Public License as published by the Free Software Foundation; either version 2 of the
