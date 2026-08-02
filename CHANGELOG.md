@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [2.0.0](https://github.com/Herm71/casaluna-core-functionality/compare/v1.4.0...v2.0.0) (2026-08-02)
+
+### Bug Fixes
+
+* 🐛 declare Requires at least, Requires PHP and Update URI ([#18](https://github.com/Herm71/casaluna-core-functionality/issues/18)) ([95e696e](https://github.com/Herm71/casaluna-core-functionality/commit/95e696edfe8fdb416d786929fdb34edafe8e3cd8)), closes [#11](https://github.com/Herm71/casaluna-core-functionality/issues/11), references [#5](https://github.com/Herm71/casaluna-core-functionality/issues/5) [#10](https://github.com/Herm71/casaluna-core-functionality/issues/10)
+* 🔒 drop http://* and a malformed blob source from the CSP ([#19](https://github.com/Herm71/casaluna-core-functionality/issues/19)) ([47c97e6](https://github.com/Herm71/casaluna-core-functionality/commit/47c97e64189b71c3dc9828327595b6774d6dabdc)), closes [#14](https://github.com/Herm71/casaluna-core-functionality/issues/14)
 ## [1.4.0](https://github.com/Herm71/casaluna-core-functionality/compare/v1.3.0...v1.4.0) (2026-08-02)
 
 ### Features

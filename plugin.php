@@ -3,7 +3,7 @@
  * Plugin Name: Casa Luna Core Functionality
  * Plugin URI: https://github.com/Herm71/casaluna-core-functionality
  * Description: Contains custom functionality. Theme independent.
- * Version: 1.4.0
+ * Version: 2.0.0
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: Jason Chafin
