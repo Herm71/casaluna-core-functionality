@@ -1,0 +1,66 @@
+name: Lint
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# A superseded run tells us nothing; cancel it when new commits land.
+concurrency:
+  group: lint-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  php:
+    name: PHP
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+          tools: composer
+
+      # Dev dependencies included: phpcs and WPCS live there.
+      - name: Install PHP dependencies
+        run: composer install --no-interaction --no-progress
+
+      # Cheap independent guard. Complements phpcs rather than duplicating it:
+      # this catches parse errors even if the ruleset ever stops covering a
+      # file, while phpcs catches the inverse case of a `<?` short-tag file,
+      # which php -l reads as inline HTML and passes.
+      - name: Syntax check
+        run: |
+          find . \( -path ./vendor -o -path ./node_modules \) -prune -o \
+            -name '*.php' -print0 | xargs -0 -r -n1 php -l
+
+      # phpcs exits 1 on warnings as well as errors, so Internal.NoCodeFound
+      # from a short-tag file fails the build rather than reading as clean.
+      - name: phpcs
+        run: composer lint
+
+  js:
+    name: JS and package.json
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: "npm"
+
+      - name: Install Node dependencies
+        run: npm ci
+
+      - name: lint-js
+        run: npm run lint:js
+
+      - name: lint-pkg-json
+        run: npm run lint:pkg-json

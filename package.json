@@ -68,6 +68,9 @@
 		"*.{js,jsx,ts,tsx}": [
 			"wp-scripts lint-js",
 			"wp-scripts format"
+		],
+		"*.php": [
+			"./vendor/bin/phpcs"
 		]
 	}
 }
