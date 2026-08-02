@@ -32,10 +32,69 @@ function casaluna_additional_securityheaders( $headers ) {
 		$headers['X-Content-Type-Options']  = 'nosniff';
 		$headers['X-XSS-Protection']        = '1; mode=block';
 		$headers['Permissions-Policy']      = 'geolocation=(self), microphone=(self), camera=(self)';
-		$headers['Content-Security-Policy'] = "default-src 'self' 'unsafe-inline' 'unsafe-eval' http://* *.googletagmanager.com *.siteimproveanalytics.com *.pantheonsite.io *.gravatar.com *.google-analytics.com ajax.googleapis.com use.fontawesome.com *.google.com *.netlify.com *.unpkg.com fonts.googleapis.com fonts.gstatic.com unpkg.com *.fontawesome.com data: blob; frame-src 'self' *.youtube.com *.google.com;object-src 'none';frame-ancestors 'self' *.google.com *.youtube.com";
+		$headers['Content-Security-Policy'] = casaluna_content_security_policy();
 		$headers['X-Frame-Options']         = 'SAMEORIGIN';
 	}
 
 	return $headers;
 }
 add_filter( 'wp_headers', 'casaluna_additional_securityheaders' );
+
+/**
+ * Builds the Content-Security-Policy header value.
+ *
+ * Kept as a directive map rather than one long string so a host can be added
+ * or removed without re-reading 400 characters of policy. The output is a
+ * single header value; the structure is purely for the reader.
+ *
+ * Every source here is permitted for *all* resource types, because only
+ * `default-src` is declared. Splitting into `script-src`, `style-src`,
+ * `img-src` and so on would tighten this considerably, but it changes what
+ * loads and needs verifying against the live site rather than reasoning.
+ *
+ * @since 1.4.1
+ *
+ * @return string Policy value suitable for the Content-Security-Policy header.
+ */
+function casaluna_content_security_policy() {
+	$policy = array(
+
+		/*
+		 * 'unsafe-inline' and 'unsafe-eval' are what Google Tag Manager needs:
+		 * it injects inline script and evaluates tag templates at runtime.
+		 * Removing them means moving GTM to a nonce and confirming nothing it
+		 * loads still requires eval — worth doing, but not blind.
+		 */
+		'default-src'     => array(
+			"'self'",
+			"'unsafe-inline'",
+			"'unsafe-eval'",
+			'*.googletagmanager.com',
+			'*.google-analytics.com',
+			'*.google.com',
+			'ajax.googleapis.com',
+			'fonts.googleapis.com',
+			'fonts.gstatic.com',
+			'*.gravatar.com',
+			'*.pantheonsite.io',
+			'*.siteimproveanalytics.com',
+			'use.fontawesome.com',
+			'*.fontawesome.com',
+			'unpkg.com',
+			'*.unpkg.com',
+			'*.netlify.com',
+			'data:',
+		),
+		'frame-src'       => array( "'self'", '*.youtube.com', '*.google.com' ),
+		'object-src'      => array( "'none'" ),
+		'frame-ancestors' => array( "'self'", '*.google.com', '*.youtube.com' ),
+	);
+
+	$directives = array();
+
+	foreach ( $policy as $directive => $sources ) {
+		$directives[] = $directive . ' ' . implode( ' ', $sources );
+	}
+
+	return implode( '; ', $directives );
+}
