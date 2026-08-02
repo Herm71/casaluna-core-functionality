@@ -61,11 +61,6 @@ if ( ( is_admin() || wp_doing_cron() || ( defined( 'WP_CLI' ) && WP_CLI ) )
 }
 
 // Include Customization files:
-// Shortcodes.
-// if ( file_exists( CL_DIR . '/lib/functions/shortcodes.php' ) ) {
-// 	include_once CL_DIR . '/lib/functions/shortcodes.php';
-// }
-
 // Disable XMLRPC
 if ( file_exists( CL_DIR . '/lib/functions/disable-xmlrpc.php' ) ) {
 	include_once CL_DIR . '/lib/functions/disable-xmlrpc.php';

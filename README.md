@@ -2,15 +2,11 @@
 
 ![GitHub Release](https://img.shields.io/github/v/release/Herm71/casaluna-core-functionality?logo=github) ![GitHub issues](https://img.shields.io/github/issues/Herm71/casaluna-core-functionality?logo=github)
 
-This the core functionality [WordPress](https://wordpress.org) plugin for the [**Casa Luna**](https://casalunayelapa.com) website. This theme independent plugin keeps, custom post-types, short-codes, security-headers and other site-based functions out of the theme's code. This ensures that a future theme change does not affect the site's core functionality.
+This the core functionality [WordPress](https://wordpress.org) plugin for the [**Casa Luna**](https://casalunayelapa.com) website. This theme independent plugin keeps security-headers, analytics and other site-based functions out of the theme's code. This ensures that a future theme change does not affect the site's core functionality.
 
 ## Features
 
 This is plugin provides the following functionality in the following files:
-
-* `post-types.php` -- registers custom post types (currently not included)
-
-* `shortcodes.php` -- for writing custom shortcodes
 
 * `disable-xmlrpc.php` -- disables XMLRPC to [prevent `xml-rpc` attacks](https://pantheon.io/docs/wordpress-best-practices#avoid-xml-rpc-attacks), per best practices
 
@@ -20,7 +16,7 @@ This is plugin provides the following functionality in the following files:
 
 ## Dependencies
 
-This theme was built using [@wordpress/scripts](https://developer.wordpress.org/block-editor/reference-guides/packages/packages-scripts/) and includes additional linting and formatting `dev` dependencies.
+This plugin was built using [@wordpress/scripts](https://developer.wordpress.org/block-editor/reference-guides/packages/packages-scripts/) and includes additional linting and formatting `dev` dependencies.
 
 ## Requirements
 
