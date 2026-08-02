@@ -1,6 +1,6 @@
 {
 	"name": "casaluna-core-functionality",
-	"version": "1.3.0",
+	"version": "1.4.0-rc.0",
 	"description": "Core functionality plugin for Casa Luna WordPress",
 	"main": "build/index.js",
 	"directories": {

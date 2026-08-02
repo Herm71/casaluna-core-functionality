@@ -1,7 +1,12 @@
 # Changelog
 
-All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
+All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.4.0-rc.0](https://github.com/Herm71/casaluna-core-functionality/compare/v1.3.0...v1.4.0-rc.0) (2026-08-02)
+
+### Features
+
+* re-implement release pipeline with GitHub-based updates ([#7](https://github.com/Herm71/casaluna-core-functionality/issues/7)) ([7011305](https://github.com/Herm71/casaluna-core-functionality/commit/7011305fef9abe1af5efaf533b0938e60cd32050)), references [#5](https://github.com/Herm71/casaluna-core-functionality/issues/5) [#4](https://github.com/Herm71/casaluna-core-functionality/issues/4) [#6](https://github.com/Herm71/casaluna-core-functionality/issues/6) [#4](https://github.com/Herm71/casaluna-core-functionality/issues/4)
 ## [1.3.0](https://github.com/Herm71/casaluna-core-functionality/compare/v1.2.4...v1.3.0) (2024-01-14)
 
 
