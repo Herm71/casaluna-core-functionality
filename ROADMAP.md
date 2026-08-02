@@ -22,7 +22,7 @@ file holds the ordering and the things not worth an issue yet.
   ([#6](https://github.com/Herm71/casaluna-core-functionality/issues/6))
 - Version drift closed: `wp-plugin-version-updater.js` keeps the `Version:`
   header in step with `package.json`
-- Relicensed to GPL-2.0-only with a real `LICENSE` file, replacing the
+- Relicensed to GPL-2.0-or-later with a real `LICENSE` file, replacing the
   inaccurate `ISC` in `package.json`
 - Added `phpcs.xml`; deleted two dormant files; `composer lint` went from
   unrunnable to 0 violations

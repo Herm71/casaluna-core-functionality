@@ -2,21 +2,44 @@
 	"name": "casaluna-core-functionality",
 	"version": "1.4.0",
 	"description": "Core functionality plugin for Casa Luna WordPress",
-	"main": "build/index.js",
+	"author": "Jason <jchafin@ucsc.edu>",
+	"license": "GPL-2.0-or-later",
+	"keywords": [
+		"wordpress",
+		"plugin"
+	],
+	"homepage": "https://github.com/Herm71/casaluna-core-functionality#readme",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/Herm71/casaluna-core-functionality.git"
+	},
+	"bugs": {
+		"url": "https://github.com/Herm71/casaluna-core-functionality/issues"
+	},
 	"directories": {
 		"lib": "lib"
 	},
+	"files": [
+		"lib",
+		"vendor",
+		"*.php",
+		"README.md",
+		"LICENSE",
+		"CHANGELOG.md"
+	],
+	"devDependencies": {
+		"@wordpress/prettier-config": "^3.5.0",
+		"@wordpress/scripts": "^26.19.0",
+		"commit-and-tag-version": "^13.1.2",
+		"lint-staged": "^15.2.0",
+		"prettier": "^3.1.1"
+	},
 	"scripts": {
-		"build": "wp-scripts build",
 		"format": "wp-scripts format",
-		"format:src": "wp-scripts format ./src",
 		"lint:style": "wp-scripts lint-style",
 		"lint:js": "wp-scripts lint-js",
 		"lint:pkg-json": "wp-scripts lint-pkg-json",
 		"packages-update": "wp-scripts packages-update",
-		"postpackages-update": "npm run build",
-		"start": "wp-scripts start",
-		"start:hot": "wp-scripts start --hot",
 		"test": "lint-staged",
 		"zip": "wp-scripts plugin-zip",
 		"release": "commit-and-tag-version",
@@ -24,27 +47,6 @@
 		"release:major": "commit-and-tag-version --major",
 		"release:minor": "commit-and-tag-version --minor",
 		"release:patch": "commit-and-tag-version --patch"
-	},
-	"repository": {
-		"type": "git",
-		"url": "git+https://github.com/Herm71/casaluna-core-functionality.git"
-	},
-	"keywords": [
-		"wordpress",
-		"plugin"
-	],
-	"author": "Jason <jchafin@ucsc.edu>",
-	"license": "GPL-2.0-only",
-	"bugs": {
-		"url": "https://github.com/Herm71/casaluna-core-functionality/issues"
-	},
-	"homepage": "https://github.com/Herm71/casaluna-core-functionality#readme",
-	"devDependencies": {
-		"@wordpress/prettier-config": "^3.5.0",
-		"@wordpress/scripts": "^26.19.0",
-		"commit-and-tag-version": "^13.1.2",
-		"lint-staged": "^15.2.0",
-		"prettier": "^3.1.1"
 	},
 	"commit-and-tag-version": {
 		"bumpFiles": [
@@ -67,13 +69,5 @@
 			"wp-scripts lint-js",
 			"wp-scripts format"
 		]
-	},
-	"files": [
-		"lib",
-		"vendor",
-		"*.php",
-		"README.md",
-		"LICENSE",
-		"CHANGELOG.md"
-	]
+	}
 }

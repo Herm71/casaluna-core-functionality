@@ -18,7 +18,7 @@ module.exports.readVersion = function (contents) {
 	if (!found) {
 		throw new Error(
 			'wp-plugin-version-updater: no "Version:" header found. ' +
-				"Expected a line like ' * Version: 1.2.3'.",
+				"Expected a line like ' * Version: 1.2.3'."
 		);
 	}
 
@@ -29,7 +29,7 @@ module.exports.writeVersion = function (contents, version) {
 	if (!VERSION_PATTERN.test(contents)) {
 		throw new Error(
 			'wp-plugin-version-updater: no "Version:" header to update. ' +
-				"Refusing to write, as the plugin header would silently drift from package.json.",
+				'Refusing to write, as the plugin header would silently drift from package.json.'
 		);
 	}
 
