@@ -14,13 +14,13 @@
  * @license   http://opensource.org/licenses/gpl-2.0.php GNU Public License
  */
 add_filter(
-    'xmlrpc_methods',
-    function () {
-        return array();
-    },
-    PHP_INT_MAX
+	'xmlrpc_methods',
+	function () {
+		return array();
+	},
+	PHP_INT_MAX
 );
 
 // Removes the link from the <head>.
 // Avoids a11y issue with broken link
-remove_action('wp_head', 'rsd_link');
+remove_action( 'wp_head', 'rsd_link' );

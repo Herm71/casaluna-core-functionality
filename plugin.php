@@ -19,7 +19,7 @@
  */
 
 // Plugin Directory
-define('CL_DIR', dirname(__FILE__));
+define( 'CL_DIR', __DIR__ );
 
 /**
  * Plugin updates via GitHub releases.
