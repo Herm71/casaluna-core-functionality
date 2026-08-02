@@ -1,0 +1,61 @@
+name: Build and release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+      - "v*.*.*-rc.*"
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: "npm"
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+          tools: composer
+
+      - name: Install Node dependencies
+        run: npm ci
+
+      # Runtime dependencies only. vendor/ is gitignored, so without this step
+      # the checkout has no plugin-update-checker and the packaged plugin
+      # silently loses the ability to update itself.
+      - name: Install PHP dependencies
+        run: composer install --no-dev --optimize-autoloader --no-interaction --no-progress
+
+      # wp-scripts build is skipped: there is no src/, so it is a no-op.
+      # plugin-zip packages the paths listed in the package.json "files" array.
+      - name: Package plugin
+        run: npx wp-scripts plugin-zip
+
+      # Guards the failure this pipeline previously had: a zip that installs
+      # cleanly but cannot update itself, which is only discoverable on the
+      # next release. Cheap to check here, expensive to notice in production.
+      - name: Verify update checker is bundled
+        run: |
+          if ! unzip -l casaluna-core-functionality.zip \
+            | grep -q 'vendor/yahnis-elsts/plugin-update-checker/plugin-update-checker.php'; then
+            echo "::error::vendor/yahnis-elsts/plugin-update-checker is missing from the zip."
+            echo "The plugin would install but never see another update."
+            unzip -l casaluna-core-functionality.zip
+            exit 1
+          fi
+          echo "Update checker present."
+
+      - name: Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: casaluna-core-functionality.zip
+          generate_release_notes: true
