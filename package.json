@@ -3,7 +3,7 @@
 	"version": "1.4.0",
 	"description": "Core functionality plugin for Casa Luna WordPress",
 	"author": "Jason <jchafin@ucsc.edu>",
-	"license": "GPL-2.0-only",
+	"license": "GPL-2.0-or-later",
 	"keywords": [
 		"wordpress",
 		"plugin"
