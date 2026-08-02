@@ -2,12 +2,16 @@
 	"name": "jason/casaluna-core-functionality",
 	"description": "Core functionality plugin for casaluna",
 	"type": "project",
+	"license": "GPL-2.0-only",
 	"authors": [
 		{
 			"name": "Jason Chafin",
 			"email": "jchafin@ucsc.edu"
 		}
 	],
+	"require": {
+		"yahnis-elsts/plugin-update-checker": "^5.7"
+	},
 	"require-dev": {
 		"wp-coding-standards/wpcs": "^3.0",
 		"dealerdirect/phpcodesniffer-composer-installer": "^1.0"

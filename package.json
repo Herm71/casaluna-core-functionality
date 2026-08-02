@@ -29,7 +29,7 @@
 		"plugin"
 	],
 	"author": "Jason <jchafin@ucsc.edu>",
-	"license": "ISC",
+	"license": "GPL-2.0-only",
 	"bugs": {
 		"url": "https://github.com/Herm71/casaluna-core-functionality/issues"
 	},
@@ -37,11 +37,38 @@
 	"devDependencies": {
 		"@wordpress/prettier-config": "^3.5.0",
 		"@wordpress/scripts": "^26.19.0",
+		"commit-and-tag-version": "^13.1.2",
 		"lint-staged": "^15.2.0",
 		"prettier": "^3.1.1"
 	},
+	"commit-and-tag-version": {
+		"bumpFiles": [
+			{
+				"filename": "package-lock.json",
+				"type": "json"
+			},
+			{
+				"filename": "package.json",
+				"type": "json"
+			},
+			{
+				"filename": "plugin.php",
+				"updater": "wp-plugin-version-updater.js"
+			}
+		]
+	},
+	"lint-staged": {
+		"*.{js,jsx,ts,tsx}": [
+			"wp-scripts lint-js",
+			"wp-scripts format"
+		]
+	},
 	"files": [
 		"lib",
-		"*.php"
+		"vendor",
+		"*.php",
+		"README.md",
+		"LICENSE",
+		"CHANGELOG.md"
 	]
 }
