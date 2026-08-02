@@ -34,28 +34,23 @@ file holds the ordering and the things not worth an issue yet.
   still present afterwards — confirming `vendor/` survived the upgrade
   ([#10](https://github.com/Herm71/casaluna-core-functionality/issues/10))
 - Deleted every merged branch; the repository is `main`-only
+- Declared `Requires at least: 6.0`, `Requires PHP: 7.4` and `Update URI:`,
+  closing the wordpress.org-hijack gap left when `general.php` was deleted; also
+  dropped the inert `GitHub Plugin URI:` header
+  ([#11](https://github.com/Herm71/casaluna-core-functionality/issues/11))
+- Linting enforced on pull requests and staged PHP; `lint.yml` runs `php -l`,
+  phpcs, `lint:js` and `lint:pkg-json` on every PR
+  ([#12](https://github.com/Herm71/casaluna-core-functionality/issues/12))
+- Pruned the npm scripts targeting a `src/` that never existed, and relicensed
+  to GPL-2.0-or-later to match the WordPress ecosystem norm
+  ([#13](https://github.com/Herm71/casaluna-core-functionality/issues/13))
 
 ## Next
 
-Ordered by consequence, not size.
-
-- [ ] **Add the missing plugin headers**
-      ([#11](https://github.com/Herm71/casaluna-core-functionality/issues/11)) —
-      `Requires at least:`, `Requires PHP:`, and `Update URI:`. The last is a
-      regression: `general.php` used to guard against wordpress.org serving
-      updates for a matching slug, and it went with the old updater. Also covers
-      reconciling the declared WordPress minimum and the fate of the leftover
-      `GitHub Plugin URI:` header.
-- [ ] **Enforce linting**
-      ([#12](https://github.com/Herm71/casaluna-core-functionality/issues/12)) —
-      `composer lint` passes at 0 violations but nothing keeps it that way.
 - [ ] **Tighten the Content-Security-Policy**
       ([#14](https://github.com/Herm71/casaluna-core-functionality/issues/14)) —
       `http://*` alongside `'unsafe-inline'` and `'unsafe-eval'` is close to no
       script policy at all. Removing `http://*` is the cheap, independent win.
-- [ ] **Prune the dead npm scripts**
-      ([#13](https://github.com/Herm71/casaluna-core-functionality/issues/13)) —
-      cosmetic; several target a `src/` that does not exist.
 
 ## Watch on the next release candidate
 
@@ -74,9 +69,6 @@ Not worth an issue, but easy to forget:
 - [ ] **Testing.** There is no test suite and no obvious seam for one — the
       plugin is three files of hooks with no pure logic. `php -l` plus `phpcs`
       may genuinely be proportionate here. Worth revisiting only if this grows.
-- [ ] **Decide the fate of the `GitHub Plugin URI` header.** Left in `plugin.php`
-      from the removed update attempts. Inert unless a third-party updater reads
-      it. Remove it, or keep it deliberately and say why.
 - [ ] **Hardcoded GTM container ID.** `GTM-5B45RKN` is inline in `gtm.php`. Fine
       for a single-site plugin; a constant or filter would be better if this is
       ever reused.
