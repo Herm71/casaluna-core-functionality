@@ -16,9 +16,11 @@
  *
  * This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without
  * even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ *
+ * @package Casaluna_Custom_Functionality
  */
 
-// Plugin Directory
+// Plugin directory.
 define( 'CL_DIR', __DIR__ );
 
 /**
@@ -60,18 +62,18 @@ if ( ( is_admin() || wp_doing_cron() || ( defined( 'WP_CLI' ) && WP_CLI ) )
 	);
 }
 
-// Include Customization files:
-// Disable XMLRPC
+// Include customization files.
+// Disable XMLRPC.
 if ( file_exists( CL_DIR . '/lib/functions/disable-xmlrpc.php' ) ) {
 	include_once CL_DIR . '/lib/functions/disable-xmlrpc.php';
 }
 
-// Security Headers
+// Security headers.
 if ( file_exists( CL_DIR . '/lib/functions/security-headers.php' ) ) {
 	include_once CL_DIR . '/lib/functions/security-headers.php';
 }
 
-// Google Tag Manager
+// Google Tag Manager.
 if ( file_exists( CL_DIR . '/lib/functions/gtm.php' ) ) {
 	include_once CL_DIR . '/lib/functions/gtm.php';
 }

@@ -15,6 +15,16 @@
 add_action( 'wp_head', 'casaluna_google_tag_manager_head', -1 );
 add_action( 'wp_body_open', 'casaluna_google_tag_manager_body', -1 );
 
+/**
+ * Prints the Google Tag Manager container snippet.
+ *
+ * Hooked to wp_head at priority -1 so it lands as early in the <head> as
+ * possible, per GTM's installation guidance.
+ *
+ * @since 1.0.0
+ *
+ * @return void
+ */
 function casaluna_google_tag_manager_head() {
 	?>
 	<!-- Google Tag Manager -->
@@ -27,6 +37,15 @@ function casaluna_google_tag_manager_head() {
 	<?php
 }
 
+/**
+ * Prints the Google Tag Manager noscript fallback.
+ *
+ * Hooked to wp_body_open, so it only fires on themes that call that action.
+ *
+ * @since 1.0.0
+ *
+ * @return void
+ */
 function casaluna_google_tag_manager_body() {
 	?>
 	<!-- Google Tag Manager (noscript) -->

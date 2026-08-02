@@ -11,6 +11,21 @@
  * @copyright Copyright (c) 2023, Blackbird Consulting
  * @license   http://opensource.org/licenses/gpl-2.0.php GNU Public License
  */
+
+/**
+ * Adds security headers to front-end responses.
+ *
+ * Admin requests are skipped: the Content-Security-Policy here is scoped to
+ * the front end, and applying it to wp-admin breaks editor functionality.
+ *
+ * Any new third-party script — analytics, embeds, fonts, CDN — needs its host
+ * added to the Content-Security-Policy below or the browser will block it.
+ *
+ * @since 1.0.0
+ *
+ * @param  array $headers Headers WordPress is about to send.
+ * @return array Headers with the security set applied.
+ */
 function casaluna_additional_securityheaders( $headers ) {
 	if ( ! is_admin() ) {
 		$headers['Referrer-Policy']         = 'no-referrer-when-downgrade'; // This is the default value, the same as if it were not set.
