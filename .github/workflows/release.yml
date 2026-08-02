@@ -54,8 +54,13 @@ jobs:
           fi
           echo "Update checker present."
 
+      # Release candidates must be flagged as pre-releases. plugin-update-checker
+      # queries GitHub's /releases/latest endpoint, which excludes pre-releases;
+      # without this an -rc tag becomes "Latest" and every production site is
+      # offered the release candidate as a normal update.
       - name: Release
         uses: softprops/action-gh-release@v2
         with:
           files: casaluna-core-functionality.zip
           generate_release_notes: true
+          prerelease: ${{ contains(github.ref_name, '-rc.') }}
