@@ -4,9 +4,13 @@ Working plan for the Casa Luna core functionality plugin. Ordered by what blocks
 what, not by size. Items are struck from the list when they ship, not archived.
 
 Status: the plugin loads three feature files, `composer lint` exits clean, and
-the release pipeline has produced its first artifact — `v1.4.0-rc.0`, installed
-and running on the live site. **The update path itself is still unproven**: no
-install has yet moved from one version to a newer one.
+**the release and update path is proven end to end** — `v1.4.0` was released and
+applied as an in-dashboard update on the live site, over a copy running
+`v1.4.0-rc.0`. That was the piece every previous attempt got wrong.
+
+What remains is hardening and cleanup. Active work is tracked in
+[issues](https://github.com/Herm71/casaluna-core-functionality/issues); this
+file holds the ordering and the things not worth an issue yet.
 
 ## Recently shipped
 
@@ -23,59 +27,47 @@ install has yet moved from one version to a newer one.
 - Added `phpcs.xml`; deleted two dormant files; `composer lint` went from
   unrunnable to 0 violations
 - Revoked the GitHub token that had been committed to history
-- Cut `v1.4.0-rc.0` — the workflow ran, the zip shipped `vendor/` with no dev
-  dependencies (192K), the plugin header carried the `1.4.0-rc.0` prerelease
-  suffix correctly, and the RC installed on the live site with PUC's
-  "Check for updates" link present
+- Cut `v1.4.0-rc.0`, then `v1.4.0` — the workflow ran, the zip shipped `vendor/`
+  with no dev dependencies (192K), the plugin header carried the prerelease
+  suffix correctly, and **the stable release was applied as an in-dashboard
+  update over the RC on the live site**, with PUC's "Check for updates" link
+  still present afterwards — confirming `vendor/` survived the upgrade
+  ([#10](https://github.com/Herm71/casaluna-core-functionality/issues/10))
+- Deleted every merged branch; the repository is `main`-only
 
-## Next: prove the update path works
+## Next
 
-Installing is proven. Updating is not — an install has never moved from one
-version to a newer one, which is the part that actually matters and the part
-every previous attempt got wrong.
+Ordered by consequence, not size.
 
-- [ ] **Apply an update in anger.** Cut `v1.4.0-rc.1` and, on the site running
-      `rc.0`, use "Check for updates" to find and install it. Confirm afterwards
-      that `vendor/` survived the upgrade — if PUC ever falls back to the source
-      tarball, the update will appear to succeed and leave behind a plugin that
-      can never update again.
-- [ ] **Then cut `v1.4.0` proper** and confirm a site on `rc.1` is offered the
-      stable release. `version_compare()` treats `1.4.0-rc.1 < 1.4.0`, so this
-      should work, but it is worth seeing once.
-- [x] ~~Decide the version number~~ — went with `1.4.0`, a minor bump.
-- [ ] **Add the missing plugin headers.** `plugin.php` declares no
-      `Requires at least:`, no `Requires PHP:`, and no `Update URI:`. The first
-      two mean WordPress cannot warn before a bad install. The third matters
-      more than it looks: `general.php` used to hand-roll protection against
-      wordpress.org serving updates for a same-named plugin, and it was deleted
-      with the old updater. `Update URI:` is the supported replacement
-      (WP 5.8+). PUC does not set it, so nothing covers this today.
-- [ ] **Watch the first non-RC release.** `v1.4.0-rc.0` was published with
-      `prerelease: false` and so became GitHub's "Latest" — meaning it was
-      offered to production as a normal update. The workflow now sets
-      `prerelease` from the tag name, so verify the next `-rc.` tag lands as a
-      pre-release and the next plain `v*.*.*` tag does not.
-- [ ] **Reconcile the declared WordPress minimum.** `phpcs.xml` asserts
-      `minimum_wp_version` 6.0; the old release metadata claimed 5.6; the plugin
-      header claims nothing. Pick one and make all three agree.
+- [ ] **Add the missing plugin headers**
+      ([#11](https://github.com/Herm71/casaluna-core-functionality/issues/11)) —
+      `Requires at least:`, `Requires PHP:`, and `Update URI:`. The last is a
+      regression: `general.php` used to guard against wordpress.org serving
+      updates for a matching slug, and it went with the old updater. Also covers
+      reconciling the declared WordPress minimum and the fate of the leftover
+      `GitHub Plugin URI:` header.
+- [ ] **Enforce linting**
+      ([#12](https://github.com/Herm71/casaluna-core-functionality/issues/12)) —
+      `composer lint` passes at 0 violations but nothing keeps it that way.
+- [ ] **Tighten the Content-Security-Policy**
+      ([#14](https://github.com/Herm71/casaluna-core-functionality/issues/14)) —
+      `http://*` alongside `'unsafe-inline'` and `'unsafe-eval'` is close to no
+      script policy at all. Removing `http://*` is the cheap, independent win.
+- [ ] **Prune the dead npm scripts**
+      ([#13](https://github.com/Herm71/casaluna-core-functionality/issues/13)) —
+      cosmetic; several target a `src/` that does not exist.
 
-## Soon
+## Watch on the next release candidate
 
-- [ ] **Re-add a PHP hook to `lint-staged`.** It was deliberately left out while
-      `composer lint` was unreliable. That reason is gone. Note `phpcbf` exits 1
-      whenever it fixes something, so a `lint-fix` hook needs `|| true` or it
-      will read as a failure.
-- [ ] **Run `composer lint` in CI.** It only runs locally today, so nothing stops
-      a lint regression from reaching `main`.
-- [ ] **Prune the dead npm scripts.** `build`, `start`, `start:hot` and
-      `format:src` all target a `src/` directory that does not exist, and `main`
-      points at `build/index.js`, which does not exist either. `zip` invokes
-      `wp-scripts build` for no reason. Either add a `src/` or drop them.
-- [ ] **Tighten the Content-Security-Policy.** It currently allows `http://*`
-      alongside `'unsafe-inline'` and `'unsafe-eval'` in `default-src`, which is
-      close to no policy at all for script execution. Removing `http://*` is the
-      cheap win; dropping the `unsafe-*` values needs GTM to be reworked around
-      a nonce and should be measured against what actually breaks.
+Not worth an issue, but easy to forget:
+
+- [ ] **Confirm the `prerelease` flag fires.** `v1.4.0` correctly published as a
+      normal release, but that is the trivial branch of
+      `contains(github.ref_name, '-rc.')`. No `-rc.` tag has been cut since the
+      fix landed, so the true branch has never executed. `v1.4.0-rc.0` predates
+      it and is still marked `prerelease=false` on GitHub — meaning it is still
+      being offered to any site that checks. Consider editing that release's
+      flag by hand.
 
 ## Later / undecided
 
