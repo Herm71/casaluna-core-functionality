@@ -44,13 +44,28 @@ file holds the ordering and the things not worth an issue yet.
 - Pruned the npm scripts targeting a `src/` that never existed, and relicensed
   to GPL-2.0-or-later to match the WordPress ecosystem norm
   ([#13](https://github.com/Herm71/casaluna-core-functionality/issues/13))
+- Dropped `http://*` from the CSP and removed a malformed `blob` source that
+  had never matched anything; the policy is now built from a directive map
+  rather than one 400-character string
+  ([#14](https://github.com/Herm71/casaluna-core-functionality/issues/14))
 
 ## Next
 
-- [ ] **Tighten the Content-Security-Policy**
-      ([#14](https://github.com/Herm71/casaluna-core-functionality/issues/14)) —
-      `http://*` alongside `'unsafe-inline'` and `'unsafe-eval'` is close to no
-      script policy at all. Removing `http://*` is the cheap, independent win.
+- [ ] **Confirm which CSP hosts are still used.** `*.siteimproveanalytics.com`,
+      `*.netlify.com`, `unpkg.com`, `*.unpkg.com` and the two FontAwesome hosts
+      are allowlisted, but nothing in this plugin loads them — they would come
+      from the theme, which lives in another repository. Each one that is not
+      actually used is a host permitted to run script for no reason. Needs
+      checking against the live site's network panel, not guesswork.
+- [ ] **Move Google Tag Manager to a nonce.** That is what stands between the
+      policy and dropping `'unsafe-inline'` and `'unsafe-eval'`, which are the
+      two values doing the most damage to it. GTM injects inline script and
+      evaluates tag templates at runtime, so this needs verifying against the
+      live site rather than reasoning about.
+- [ ] **Split `default-src` into per-type directives.** Only `default-src` is
+      declared, so every allowlisted host is permitted for *every* resource
+      type — a font CDN can currently serve script. `script-src`, `style-src`,
+      `img-src` and `font-src` would narrow that considerably.
 
 ## Watch on the next release candidate
 
